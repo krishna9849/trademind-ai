@@ -89,38 +89,28 @@ model BrokerSession {
 }
 
 model AnalysisSnapshot {
-  id             String   @id @default(cuid())
+  id String @id @default(cuid())
 
-  symbol         String
+  symbol String
 
-  price          Float
+  market Json
 
-  ema20          Float
-  ema50          Float
-  rsi            Float
-  macd           Float
-  atr            Float
-  vwap           Float
-  averageVolume  Float
+  indicators Json
 
-  confidence     Int
+  optionChain Json
 
-  action         String
+  risk Json
 
-  marketStructure String
+  confidence Json
 
-  entry          Float
-  stopLoss       Float
+  strategy Json?
 
-  target1        Float
-  target2        Float
-  target3        Float
+  metadata Json?
 
-  trailingStop   Float
+  createdAt DateTime @default(now())
 
-  reasons        Json
-
-  createdAt      DateTime @default(now())
+  @@index([symbol])
+  @@index([createdAt])
 }
 
 model ActiveTrade {

@@ -1,0 +1,9 @@
+export const TradingConfig = {
+  MINIMUM_CANDLES: 20,
+
+  SUPPORT_LOOKBACK: 10,
+
+  RESISTANCE_LOOKBACK: 10,
+
+  DEFAULT_SYMBOL: "NIFTY 50",
+};
