@@ -1,0 +1,9 @@
+export const STRATEGY = {
+    EMA_FAST:20,
+    EMA_SLOW:50,
+    RSI_PERIOD:14,
+    ATR_PERIOD:14,
+    RSI_BUY:55,
+    RSI_SELL:45,
+    MIN_CONFIDENCE:85
+};

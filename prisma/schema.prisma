@@ -71,3 +71,116 @@ model TradeLog {
 
   createdAt   DateTime @default(now())
 }
+
+model BrokerSession {
+  id            String   @id @default(cuid())
+
+  accessToken   String
+  publicToken   String?
+
+  loginDate     DateTime @default(now())
+
+  expiresAt     DateTime
+
+  isActive      Boolean @default(true)
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model AnalysisSnapshot {
+  id             String   @id @default(cuid())
+
+  symbol         String
+
+  price          Float
+
+  ema20          Float
+  ema50          Float
+  rsi            Float
+  macd           Float
+  atr            Float
+  vwap           Float
+  averageVolume  Float
+
+  confidence     Int
+
+  action         String
+
+  marketStructure String
+
+  entry          Float
+  stopLoss       Float
+
+  target1        Float
+  target2        Float
+  target3        Float
+
+  trailingStop   Float
+
+  reasons        Json
+
+  createdAt      DateTime @default(now())
+}
+
+model ActiveTrade {
+  id             String   @id @default(cuid())
+
+  symbol         String
+
+  action         String
+
+  confidence     Int
+
+  entry          Float
+
+  currentPrice   Float
+
+  stopLoss       Float
+
+  target1        Float
+  target2        Float
+  target3        Float
+
+  trailingStop   Float
+
+  status         String   @default("ACTIVE")
+
+  pnl            Float    @default(0)
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+
+model TradeHistory {
+  id             String   @id @default(cuid())
+
+  symbol         String
+
+  action         String
+
+  confidence     Int
+
+  entry          Float
+
+  exit           Float
+
+  stopLoss       Float
+
+  target1        Float
+  target2        Float
+  target3        Float
+
+  pnl            Float
+
+  status         String
+
+  reasons        Json
+
+  openedAt       DateTime
+  closedAt       DateTime
+
+  createdAt      DateTime @default(now())
+}
+
