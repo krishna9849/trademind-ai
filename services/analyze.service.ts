@@ -1,6 +1,8 @@
 import { marketService } from "./market.service";
 import { tradingEngineService } from "./trading-engine.service";
 
+
+
 class AnalyzeService {
   async execute() {
     const candles =
