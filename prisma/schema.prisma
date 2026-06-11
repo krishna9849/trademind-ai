@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Config {
+  id            String   @id @default(cuid())
+  capital       Float
+  riskPercent   Float
+  maxActiveTrades Int    @default(1)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model MarketSnapshot {
+  id          String   @id @default(cuid())
+  symbol      String
+  price       Float
+
+  ema20       Float?
+  ema50       Float?
+  vwap        Float?
+  rsi         Float?
+  macd        Float?
+  atr         Float?
+  volume      Float?
+
+  structure   String
+  createdAt   DateTime @default(now())
+}
+
+model TradeDecision {
+  id              String   @id @default(cuid())
+
+  decision        String
+  confidence      Int
+
+  entry           Float
+  stopLoss        Float
+
+  target1         Float
+  target2         Float
+  target3         Float
+
+  trailingStop    Float
+
+  riskLevel       String
+
+  reasons         String
+
+  status          String
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model TradeLog {
+  id          String   @id @default(cuid())
+
+  tradeId     String
+
+  action      String
+
+  price       Float
+
+  remarks     String?
+
+  createdAt   DateTime @default(now())
+}
